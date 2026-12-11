@@ -36,79 +36,74 @@ const BENEFITS = [
 export function HeroSection({ onBookSession, onLearnMore }: HeroSectionProps) {
   return (
     <section
-      id="inicio"
-      className="relative bg-[#FFFFFF] pt-10 pb-16 sm:pt-14 sm:pb-24 lg:pt-16 lg:pb-28 overflow-hidden"
+      id="claridad"
+      className="relative bg-[#FFFFFF] pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 overflow-hidden"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           <div className="lg:col-span-7 flex flex-col justify-center py-2">
-            <div
-              className="animate-hero-up flex items-center gap-3 mb-4"
-              style={{ animationDelay: '300ms' }}
-            >
-              <span className="h-[1.5px] w-7 bg-[#FF0097] rounded-full" aria-hidden="true" />
-              <p className="text-sm font-semibold tracking-wide text-[#FF0097]">
-                Encuentra claridad y propósito
+            <Reveal delay={0}>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-[1.5px] w-7 bg-[#FF0097] rounded-full" aria-hidden="true" />
+                <p className="text-sm font-semibold tracking-wide text-[#FF0097]">
+                  Encuentra claridad y propósito
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={160}>
+              <h2 className="font-serif text-[clamp(2.6rem,4.6vw,4.25rem)] leading-[1.06] font-semibold tracking-tight text-[#2D0059] [text-wrap:balance] max-w-2xl">
+                Tu próximo paso empieza aquí
+              </h2>
+            </Reveal>
+
+            <Reveal delay={320}>
+              <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#2D0059]/80 max-w-xl">
+                Coaching personal y profesional para avanzar con confianza y equilibrio.
               </p>
-            </div>
+            </Reveal>
 
-            <h1
-              className="animate-hero-up font-serif text-[clamp(2.6rem,4.6vw,4.25rem)] leading-[1.06] font-semibold tracking-tight text-[#2D0059] [text-wrap:balance] max-w-2xl"
-              style={{ animationDelay: '520ms' }}
-            >
-              Tu próximo paso empieza aquí
-            </h1>
+            <Reveal delay={480}>
+              <div className="mt-9 flex flex-wrap items-center gap-5">
+                <button
+                  type="button"
+                  onClick={onBookSession}
+                  className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#FFFFFF] bg-[#2D0059] border-2 border-[#2D0059] rounded-full hover:bg-[#3A0073] hover:border-[#FF0097] hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(45,0,89,0.45)] active:translate-y-0 active:scale-[0.98] transition-[transform,border-color,background-color,box-shadow] duration-[400ms] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097]"
+                >
+                  <span>Agenda tu primera sesión</span>
+                  <ArrowRight
+                    className="w-4 h-4 text-[#FF0097] transition-transform duration-[400ms] group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </button>
 
-            <p
-              className="animate-hero-up mt-6 text-base sm:text-lg leading-relaxed text-[#2D0059]/80 max-w-xl"
-              style={{ animationDelay: '760ms' }}
-            >
-              Coaching personal y profesional para avanzar con confianza y equilibrio.
-            </p>
+                <button
+                  type="button"
+                  onClick={onLearnMore}
+                  className="inline-flex items-center justify-center px-3 py-3 text-sm sm:text-base font-medium text-[#2D0059] hover:text-[#FF0097] hover:-translate-y-0.5 underline decoration-[#FF0097]/70 underline-offset-8 transition-[transform,color] duration-[400ms] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097]"
+                >
+                  Conoce mi enfoque
+                </button>
+              </div>
+            </Reveal>
 
-            <div
-              className="animate-hero-up mt-9 flex flex-wrap items-center gap-5"
-              style={{ animationDelay: '1000ms' }}
-            >
-              <button
-                type="button"
-                onClick={onBookSession}
-                className="group inline-flex items-center justify-center gap-2.5 px-7 py-3.5 text-sm sm:text-base font-medium text-[#FFFFFF] bg-[#2D0059] border-2 border-[#2D0059] rounded-full hover:bg-[#3A0073] hover:border-[#FF0097] hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(45,0,89,0.45)] active:translate-y-0 active:scale-[0.98] transition-[transform,border-color,background-color,box-shadow] duration-[400ms] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097]"
-              >
-                <span>Agenda tu primera sesión</span>
-                <ArrowRight
-                  className="w-4 h-4 text-[#FF0097] transition-transform duration-[400ms] group-hover:translate-x-1"
-                  aria-hidden="true"
-                />
-              </button>
-
-              <button
-                type="button"
-                onClick={onLearnMore}
-                className="inline-flex items-center justify-center px-3 py-3 text-sm sm:text-base font-medium text-[#2D0059] hover:text-[#FF0097] hover:-translate-y-0.5 underline decoration-[#FF0097]/70 underline-offset-8 transition-[transform,color] duration-[400ms] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097]"
-              >
-                Conoce mi enfoque
-              </button>
-            </div>
-
-            <div
-              className="animate-hero-up mt-10 pt-6 border-t border-[#2D0059]/10 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-[#2D0059]/75"
-              style={{ animationDelay: '1200ms' }}
-            >
-              <span>Coaching ejecutivo y personal</span>
-              <span aria-hidden="true" className="text-[#FF0097] font-semibold">
-                ·
-              </span>
-              <span>Sesiones presenciales y online</span>
-              <span aria-hidden="true" className="text-[#FF0097] font-semibold">
-                ·
-              </span>
-              <span>Procesos confidenciales 1:1</span>
-            </div>
+            <Reveal delay={620}>
+              <div className="mt-10 pt-6 border-t border-[#2D0059]/10 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-[#2D0059]/75">
+                <span>Coaching ejecutivo y personal</span>
+                <span aria-hidden="true" className="text-[#FF0097] font-semibold">
+                  ·
+                </span>
+                <span>Sesiones presenciales y online</span>
+                <span aria-hidden="true" className="text-[#FF0097] font-semibold">
+                  ·
+                </span>
+                <span>Procesos confidenciales 1:1</span>
+              </div>
+            </Reveal>
           </div>
 
-          <div className="lg:col-span-5">
-            <figure className="animate-hero-portrait relative h-full min-h-[390px] sm:min-h-[460px] rounded-3xl bg-[#FFF0F8] border border-[#FF0097]/20 overflow-hidden flex items-end justify-center pt-8 px-4">
+          <Reveal variant="scale" delay={240} className="lg:col-span-5">
+            <figure className="relative h-full min-h-[390px] sm:min-h-[460px] rounded-3xl bg-[#FFF0F8] border border-[#FF0097]/20 overflow-hidden flex items-end justify-center pt-8 px-4">
               {/* Subtle butterfly-inspired curved wing contours */}
               <svg
                 viewBox="0 0 400 460"
@@ -174,7 +169,7 @@ export function HeroSection({ onBookSession, onLearnMore }: HeroSectionProps) {
                 className="relative z-10 w-full max-w-[380px] lg:max-w-full max-h-[455px] object-contain object-bottom"
               />
             </figure>
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-16 sm:mt-20 pt-12 border-t border-[#2D0059]/10">

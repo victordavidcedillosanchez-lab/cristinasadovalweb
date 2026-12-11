@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Navbar, type SectionId } from './components/Navbar';
+import { WelcomeHero } from './components/WelcomeHero';
 import { HeroSection } from './components/HeroSection';
 import { ImpactMetricsSection } from './components/ImpactMetricsSection';
 import { AboutServicesSection } from './components/AboutServicesSection';
@@ -7,7 +8,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
-const SECTION_IDS: SectionId[] = ['inicio', 'conoce-mas', 'contacto'];
+const OBSERVED_IDS = ['inicio', 'claridad', 'conoce-mas', 'contacto'] as const;
 
 export default function App() {
   const [selectedTopic, setSelectedTopic] = useState<string>('Sesión inicial');
@@ -16,7 +17,7 @@ export default function App() {
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
 
-    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+    const elements = OBSERVED_IDS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null
     );
 
@@ -26,7 +27,12 @@ export default function App() {
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            setActiveSection(entry.target.id as SectionId);
+            const id = entry.target.id;
+            if (id === 'inicio' || id === 'claridad') {
+              setActiveSection('inicio');
+            } else {
+              setActiveSection(id as SectionId);
+            }
           }
         }
       },
@@ -48,6 +54,14 @@ export default function App() {
     }
   };
 
+  const handleExploreClarity = () => {
+    setActiveSection('inicio');
+    const clarityEl = document.getElementById('claridad');
+    if (clarityEl) {
+      clarityEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const handleNavigateToContact = (topic = 'Sesión inicial') => {
     setSelectedTopic(topic);
     handleNavigateToSection('contacto');
@@ -62,6 +76,7 @@ export default function App() {
       />
 
       <main className="flex-1">
+        <WelcomeHero onExploreClarity={handleExploreClarity} />
         <HeroSection
           onBookSession={() => handleNavigateToContact('Sesión inicial')}
           onLearnMore={() => handleNavigateToSection('conoce-mas')}
