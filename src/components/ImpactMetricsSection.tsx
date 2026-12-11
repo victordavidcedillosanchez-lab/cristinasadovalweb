@@ -1,3 +1,5 @@
+import { Reveal } from './Reveal';
+
 const METRICS = [
   {
     value: '+320',
@@ -29,8 +31,12 @@ export function ImpactMetricsSection() {
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
-          {METRICS.map((metric) => (
-            <div key={metric.label} className="border-t border-[#FF0097]/30 pt-5">
+          {METRICS.map((metric, idx) => (
+            <Reveal
+              key={metric.label}
+              delay={idx * 150}
+              className="border-t border-[#FF0097]/30 pt-5"
+            >
               <p className="font-serif text-3xl sm:text-4xl font-semibold tabular-nums text-[#FF0097]">
                 {metric.value}
               </p>
@@ -40,13 +46,15 @@ export function ImpactMetricsSection() {
               <p className="mt-1 text-xs leading-relaxed text-[#2D0059]/75">
                 {metric.context}
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
 
-        <p className="mt-8 pt-5 border-t border-[#2D0059]/10 text-xs text-[#2D0059]/70">
-          [ Marcador de datos ] Cifras de impacto referenciales — actualizar con los indicadores verificados de Cristina Sandoval.
-        </p>
+        <Reveal delay={400}>
+          <p className="mt-8 pt-5 border-t border-[#2D0059]/10 text-xs text-[#2D0059]/70">
+            [ Marcador de datos ] Cifras de impacto referenciales — actualizar con los indicadores verificados de Cristina Sandoval.
+          </p>
+        </Reveal>
       </div>
     </section>
   );

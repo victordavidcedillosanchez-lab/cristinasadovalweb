@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 interface AboutServicesSectionProps {
   onSelectService: (serviceName: string) => void;
@@ -36,7 +37,7 @@ export function AboutServicesSection({ onSelectService }: AboutServicesSectionPr
     <section id="conoce-mas" className="bg-[#FFFFFF] py-20 sm:py-28">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
-          <div className="lg:col-span-5">
+          <Reveal variant="scale" className="lg:col-span-5">
             <div className="relative h-full rounded-3xl bg-[#FFF0F8] border border-[#FF0097]/20 p-7 sm:p-9 flex flex-col justify-between overflow-hidden">
               <svg
                 viewBox="0 0 360 120"
@@ -52,7 +53,7 @@ export function AboutServicesSection({ onSelectService }: AboutServicesSectionPr
                 />
               </svg>
 
-              <div className="relative z-10 rounded-2xl bg-[#FFFFFF] border border-[#2D0059]/10 py-8 px-6 flex items-center justify-center">
+              <div className="relative z-10 rounded-2xl bg-[#FFFFFF] border border-[#2D0059]/10 py-8 px-6 flex items-center justify-center transition-transform duration-[600ms] hover:scale-[1.01]">
                 <img
                   src="/assets/aistudio/2_8b3d465a.png"
                   alt="Logotipo Cristina Sandoval Coaching"
@@ -75,9 +76,9 @@ export function AboutServicesSection({ onSelectService }: AboutServicesSectionPr
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7 flex flex-col justify-center">
+          <Reveal delay={200} className="lg:col-span-7 flex flex-col justify-center">
             <p className="text-sm font-semibold tracking-wide text-[#FF0097]">
               Conoce más
             </p>
@@ -107,72 +108,81 @@ export function AboutServicesSection({ onSelectService }: AboutServicesSectionPr
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         <div className="mt-20 sm:mt-24 pt-16 border-t border-[#2D0059]/10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-            <div>
-              <p className="text-sm font-semibold tracking-wide text-[#FF0097]">
-                Servicios
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div>
+                <p className="text-sm font-semibold tracking-wide text-[#FF0097]">
+                  Servicios
+                </p>
+                <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#2D0059] [text-wrap:balance]">
+                  Tres caminos para impulsar tu siguiente etapa
+                </h3>
+              </div>
+              <p className="text-sm sm:text-base text-[#2D0059]/75 max-w-md">
+                Elige el formato que mejor responde a tu momento actual o conversemos para diseñarlo juntos.
               </p>
-              <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#2D0059] [text-wrap:balance]">
-                Tres caminos para impulsar tu siguiente etapa
-              </h3>
             </div>
-            <p className="text-sm sm:text-base text-[#2D0059]/75 max-w-md">
-              Elige el formato que mejor responde a tu momento actual o conversemos para diseñarlo juntos.
-            </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-            {SERVICES.map((service) => (
-              <article
-                key={service.name}
-                className="bg-[#FFFFFF] border border-[#2D0059]/12 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-colors duration-150 hover:border-[#FF0097]"
-              >
-                <div>
-                  <div className="flex items-baseline justify-between gap-4">
-                    <span className="text-xs font-semibold tabular-nums text-[#FF0097]">
-                      {service.index}
-                    </span>
-                    <span className="text-xs text-[#2D0059]/70">{service.tagline}</span>
+            {SERVICES.map((service, idx) => (
+              <Reveal key={service.name} delay={idx * 180} className="flex">
+                <article className="group w-full bg-[#FFFFFF] border border-[#2D0059]/12 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-[transform,border-color,box-shadow] duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#FF0097] hover:shadow-[0_14px_30px_-18px_rgba(45,0,89,0.2)]">
+                  <div>
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="text-xs font-semibold tabular-nums text-[#FF0097]">
+                        {service.index}
+                      </span>
+                      <span className="text-xs text-[#2D0059]/70">{service.tagline}</span>
+                    </div>
+
+                    <h4 className="mt-4 font-serif text-2xl font-semibold text-[#2D0059]">
+                      {service.name}
+                    </h4>
+
+                    <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#2D0059]/80">
+                      {service.description}
+                    </p>
                   </div>
 
-                  <h4 className="mt-4 font-serif text-2xl font-semibold text-[#2D0059]">
-                    {service.name}
-                  </h4>
-
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#2D0059]/80">
-                    {service.description}
-                  </p>
-                </div>
-
-                <div className="mt-8 pt-5 border-t border-[#2D0059]/10 flex flex-col gap-4">
-                  <p className="text-xs text-[#2D0059]/70">{service.format}</p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectService(service.name)}
-                    className="inline-flex items-center justify-between w-full text-sm font-semibold text-[#2D0059] hover:text-[#FF0097] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF0097]"
-                  >
-                    <span>Consultar por {service.name.toLowerCase()}</span>
-                    <ArrowRight className="w-4 h-4 text-[#FF0097] shrink-0" aria-hidden="true" />
-                  </button>
-                </div>
-              </article>
+                  <div className="mt-8 pt-5 border-t border-[#2D0059]/10 flex flex-col gap-4">
+                    <p className="text-xs text-[#2D0059]/70">{service.format}</p>
+                    <button
+                      type="button"
+                      onClick={() => onSelectService(service.name)}
+                      className="inline-flex items-center justify-between w-full text-sm font-semibold text-[#2D0059] hover:text-[#FF0097] transition-colors duration-[400ms] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF0097]"
+                    >
+                      <span>Consultar por {service.name.toLowerCase()}</span>
+                      <ArrowRight
+                        className="w-4 h-4 text-[#FF0097] shrink-0 transition-transform duration-[400ms] group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                </article>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-12 flex justify-center">
-            <button
-              type="button"
-              onClick={() => onSelectService('Sesión inicial')}
-              className="inline-flex items-center justify-center gap-2.5 px-8 py-4 text-sm sm:text-base font-medium text-[#FFFFFF] bg-[#2D0059] border-2 border-[#2D0059] rounded-full hover:border-[#FF0097] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097]"
-            >
-              <span>Reserva tu sesión inicial</span>
-              <ArrowRight className="w-4 h-4 text-[#FF0097]" aria-hidden="true" />
-            </button>
-          </div>
+          <Reveal delay={360}>
+            <div className="mt-12 flex justify-center">
+              <button
+                type="button"
+                onClick={() => onSelectService('Sesión inicial')}
+                className="group inline-flex items-center justify-center gap-2.5 px-8 py-4 text-sm sm:text-base font-medium text-[#FFFFFF] bg-[#2D0059] border-2 border-[#2D0059] rounded-full hover:bg-[#3A0073] hover:border-[#FF0097] hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(45,0,89,0.45)] active:translate-y-0 active:scale-[0.98] transition-[transform,border-color,background-color,box-shadow] duration-[400ms] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097]"
+              >
+                <span>Reserva tu sesión inicial</span>
+                <ArrowRight
+                  className="w-4 h-4 text-[#FF0097] transition-transform duration-[400ms] group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

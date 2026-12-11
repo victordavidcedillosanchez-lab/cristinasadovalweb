@@ -1,9 +1,10 @@
-export function Footer() {
-  const scrollTo = (selector: string) => {
-    const el = document.querySelector(selector);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
+import type { SectionId } from './Navbar';
 
+interface FooterProps {
+  onNavigateSection: (sectionId: SectionId) => void;
+}
+
+export function Footer({ onNavigateSection }: FooterProps) {
   return (
     <footer className="bg-[#2D0059] text-[#FFFFFF] py-12 sm:py-14">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,9 +28,9 @@ export function Footer() {
               href="#inicio"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo('#inicio');
+                onNavigateSection('inicio');
               }}
-              className="hover:text-[#FF0097] transition-colors whitespace-nowrap"
+              className="hover:text-[#FF0097] transition-colors duration-[300ms] whitespace-nowrap"
             >
               Inicio
             </a>
@@ -37,9 +38,9 @@ export function Footer() {
               href="#conoce-mas"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo('#conoce-mas');
+                onNavigateSection('conoce-mas');
               }}
-              className="hover:text-[#FF0097] transition-colors whitespace-nowrap"
+              className="hover:text-[#FF0097] transition-colors duration-[300ms] whitespace-nowrap"
             >
               Conoce más
             </a>
@@ -47,9 +48,9 @@ export function Footer() {
               href="#contacto"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo('#contacto');
+                onNavigateSection('contacto');
               }}
-              className="hover:text-[#FF0097] transition-colors whitespace-nowrap"
+              className="hover:text-[#FF0097] transition-colors duration-[300ms] whitespace-nowrap"
             >
               Contacto
             </a>
@@ -57,7 +58,7 @@ export function Footer() {
               href="#contacto"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo('#contacto');
+                onNavigateSection('contacto');
               }}
               className="text-[#FF0097] font-medium hover:underline underline-offset-4 whitespace-nowrap"
             >

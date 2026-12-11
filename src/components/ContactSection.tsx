@@ -7,6 +7,7 @@ import {
   Mail,
   Calendar,
 } from 'lucide-react';
+import { Reveal } from './Reveal';
 
 interface ContactSectionProps {
   selectedTopic: string;
@@ -139,7 +140,7 @@ export function ContactSection({
     <section id="contacto" className="bg-[#FFFFFF] py-20 sm:py-28">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          <div className="lg:col-span-5">
+          <Reveal className="lg:col-span-5">
             <p className="text-sm font-semibold tracking-wide text-[#FF0097]">
               Contacto
             </p>
@@ -166,7 +167,7 @@ export function ContactSection({
                         'https://www.linkedin.com/in/cristina-sandoval-pendiente'
                       );
                     }}
-                    className="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#FFF0F8] border border-[#FF0097]/20 hover:border-[#FF0097] transition-colors duration-150"
+                    className="group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#FFF0F8] border border-[#FF0097]/20 hover:border-[#FF0097] hover:-translate-y-0.5 transition-[transform,border-color] duration-[300ms]"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <span className="w-10 h-10 rounded-full bg-[#2D0059] text-[#FFFFFF] flex items-center justify-center shrink-0">
@@ -182,7 +183,7 @@ export function ContactSection({
                       </div>
                     </div>
                     <ExternalLink
-                      className="w-4 h-4 text-[#FF0097] shrink-0"
+                      className="w-4 h-4 text-[#FF0097] shrink-0 transition-transform duration-[300ms] group-hover:translate-x-0.5"
                       aria-hidden="true"
                     />
                   </a>
@@ -195,7 +196,7 @@ export function ContactSection({
                         'mailto:contacto@cristinasandoval.com'
                       )
                     }
-                    className="w-full text-left group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#2D0059]/12 hover:border-[#FF0097] transition-colors duration-150 cursor-pointer"
+                    className="w-full text-left group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#2D0059]/12 hover:border-[#FF0097] hover:-translate-y-0.5 transition-[transform,border-color] duration-[300ms] cursor-pointer"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <span className="w-10 h-10 rounded-full bg-[#FFF0F8] text-[#FF0097] flex items-center justify-center shrink-0">
@@ -220,7 +221,7 @@ export function ContactSection({
                         'https://cal.com/cristina-sandoval-pendiente'
                       )
                     }
-                    className="w-full text-left group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#2D0059]/12 hover:border-[#FF0097] transition-colors duration-150 cursor-pointer"
+                    className="w-full text-left group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#2D0059]/12 hover:border-[#FF0097] hover:-translate-y-0.5 transition-[transform,border-color] duration-[300ms] cursor-pointer"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <span className="w-10 h-10 rounded-full bg-[#FFF0F8] text-[#FF0097] flex items-center justify-center shrink-0">
@@ -241,19 +242,19 @@ export function ContactSection({
                 {linkNotice && (
                   <div
                     role="status"
-                    className="mt-4 p-3.5 rounded-2xl bg-[#FFF0F8] border border-[#FF0097]/40 text-xs text-[#2D0059] leading-relaxed"
+                    className="animate-panel-in mt-4 p-3.5 rounded-2xl bg-[#FFF0F8] border border-[#FF0097]/40 text-xs text-[#2D0059] leading-relaxed"
                   >
                     {linkNotice}
                   </div>
                 )}
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:col-span-7">
+          <Reveal delay={240} className="lg:col-span-7">
             <div className="bg-[#FFFFFF] border border-[#2D0059]/12 rounded-3xl p-6 sm:p-8 lg:p-10">
               {submittedData ? (
-                <div className="py-6" role="status" aria-live="polite">
+                <div className="animate-panel-in py-6" role="status" aria-live="polite">
                   <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#2D0059] text-[#FF0097]">
                     <CheckCircle2 className="w-6 h-6" aria-hidden="true" />
                   </div>
@@ -274,7 +275,7 @@ export function ContactSection({
                     <button
                       type="button"
                       onClick={() => setSubmittedData(null)}
-                      className="px-7 py-3 text-sm font-medium text-[#FFFFFF] bg-[#2D0059] border-2 border-[#2D0059] rounded-full hover:border-[#FF0097] transition-colors cursor-pointer"
+                      className="px-7 py-3 text-sm font-medium text-[#FFFFFF] bg-[#2D0059] border-2 border-[#2D0059] rounded-full hover:border-[#FF0097] active:scale-[0.98] transition-[transform,border-color] cursor-pointer"
                     >
                       Enviar otra consulta
                     </button>
@@ -299,7 +300,7 @@ export function ContactSection({
                             type="button"
                             onClick={() => onTopicChange(topic)}
                             aria-pressed={isActive}
-                            className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-full border-2 transition-colors duration-150 whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097] ${
+                            className={`px-4 py-2 text-xs sm:text-sm font-medium rounded-full border-2 active:scale-[0.97] transition-[transform,border-color,background-color,color] duration-[300ms] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097] ${
                               isActive
                                 ? 'bg-[#2D0059] text-[#FFFFFF] border-[#2D0059] hover:border-[#FF0097]'
                                 : 'bg-[#FFF0F8] text-[#2D0059] border-transparent hover:border-[#FF0097]'
@@ -340,7 +341,7 @@ export function ContactSection({
                     {errors.name && (
                       <p
                         id="contact-name-error"
-                        className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#C81E4B]"
+                        className="animate-panel-in mt-2 flex items-center gap-1.5 text-xs font-medium text-[#C81E4B]"
                       >
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.name}</span>
@@ -376,7 +377,7 @@ export function ContactSection({
                     {errors.email && (
                       <p
                         id="contact-email-error"
-                        className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#C81E4B]"
+                        className="animate-panel-in mt-2 flex items-center gap-1.5 text-xs font-medium text-[#C81E4B]"
                       >
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.email}</span>
@@ -416,7 +417,7 @@ export function ContactSection({
                     {errors.message && (
                       <p
                         id="contact-message-error"
-                        className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[#C81E4B]"
+                        className="animate-panel-in mt-2 flex items-center gap-1.5 text-xs font-medium text-[#C81E4B]"
                       >
                         <AlertCircle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                         <span>{errors.message}</span>
@@ -430,7 +431,7 @@ export function ContactSection({
                     </p>
                     <button
                       type="submit"
-                      className="inline-flex items-center justify-center px-8 py-3.5 text-sm sm:text-base font-medium text-[#FFFFFF] bg-[#2D0059] border-2 border-[#2D0059] rounded-full hover:border-[#FF0097] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097]"
+                      className="inline-flex items-center justify-center px-8 py-3.5 text-sm sm:text-base font-medium text-[#FFFFFF] bg-[#2D0059] border-2 border-[#2D0059] rounded-full hover:bg-[#3A0073] hover:border-[#FF0097] hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-12px_rgba(45,0,89,0.45)] active:translate-y-0 active:scale-[0.98] transition-[transform,border-color,background-color,box-shadow] duration-[400ms] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF0097]"
                     >
                       Enviar mensaje
                     </button>
@@ -438,7 +439,7 @@ export function ContactSection({
                 </form>
               )}
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

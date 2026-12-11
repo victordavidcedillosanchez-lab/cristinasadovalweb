@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Navbar } from './components/Navbar';
+import { useEffect, useState } from 'react';
+import { Navbar, type SectionId } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ImpactMetricsSection } from './components/ImpactMetricsSection';
 import { AboutServicesSection } from './components/AboutServicesSection';
@@ -7,23 +7,65 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
+const SECTION_IDS: SectionId[] = ['inicio', 'conoce-mas', 'contacto'];
+
 export default function App() {
   const [selectedTopic, setSelectedTopic] = useState<string>('Sesión inicial');
+  const [activeSection, setActiveSection] = useState<SectionId>('inicio');
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => el !== null
+    );
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id as SectionId);
+          }
+        }
+      },
+      {
+        rootMargin: '-35% 0px -50% 0px',
+        threshold: 0,
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const handleNavigateToSection = (sectionId: SectionId) => {
+    setActiveSection(sectionId);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   const handleNavigateToContact = (topic = 'Sesión inicial') => {
     setSelectedTopic(topic);
-    const contactEl = document.querySelector('#contacto');
-    if (contactEl) {
-      contactEl.scrollIntoView({ behavior: 'smooth' });
-    }
+    handleNavigateToSection('contacto');
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#2D0059]">
-      <Navbar onSelectSession={handleNavigateToContact} />
+      <Navbar
+        activeSection={activeSection}
+        onNavigateSection={handleNavigateToSection}
+        onSelectSession={handleNavigateToContact}
+      />
 
       <main className="flex-1">
-        <HeroSection onBookSession={() => handleNavigateToContact('Sesión inicial')} />
+        <HeroSection
+          onBookSession={() => handleNavigateToContact('Sesión inicial')}
+          onLearnMore={() => handleNavigateToSection('conoce-mas')}
+        />
         <ImpactMetricsSection />
         <AboutServicesSection onSelectService={handleNavigateToContact} />
         <TestimonialsSection />
@@ -33,7 +75,7 @@ export default function App() {
         />
       </main>
 
-      <Footer />
+      <Footer onNavigateSection={handleNavigateToSection} />
     </div>
   );
 }
