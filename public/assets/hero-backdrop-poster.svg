@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" fill="none">
+  <rect width="1440" height="800" fill="#FFF0F8" />
+  <path
+    d="M-40 180C180 60 360 150 420 310C470 440 310 580 120 510"
+    stroke="#FF0097"
+    stroke-opacity="0.18"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M1480 140C1240 40 1050 150 1010 310C975 450 1150 580 1360 490"
+    stroke="#FF0097"
+    stroke-opacity="0.18"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M140 720C430 620 1010 620 1300 720"
+    stroke="#2D0059"
+    stroke-opacity="0.09"
+    stroke-width="1.25"
+    stroke-linecap="round"
+  />
+</svg>

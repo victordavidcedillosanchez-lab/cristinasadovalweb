@@ -94,19 +94,11 @@ export function AboutServicesSection({ onSelectService }: AboutServicesSectionPr
               Trabajo desde una escucha cercana, estructurada y libre de juicios. Combinamos perspectiva estratégica con herramientas prácticas para que cada conversación se traduzca en decisiones claras, límites sanos y avances sostenibles.
             </p>
 
-            <div className="mt-8 pt-6 border-t border-[#2D0059]/10 grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-              <div>
-                <p className="font-semibold text-[#2D0059]">Enfoque de trabajo</p>
-                <p className="mt-1 text-[#2D0059]/75">
-                  Planes a medida para directivos, profesionales en transición y equipos.
-                </p>
-              </div>
-              <div>
-                <p className="font-semibold text-[#2D0059]">Acreditación profesional</p>
-                <p className="mt-1 text-[#2D0059]/75">
-                  [ Marcador: añadir certificación ICF / EMCC y ciudad base ]
-                </p>
-              </div>
+            <div className="mt-8 pt-6 border-t border-[#2D0059]/10 text-sm">
+              <p className="font-semibold text-[#2D0059]">Enfoque de trabajo</p>
+              <p className="mt-1 text-[#2D0059]/75">
+                Planes a medida para directivos, profesionales en transición y equipos.
+              </p>
             </div>
           </Reveal>
         </div>

@@ -7,6 +7,7 @@ import { AboutServicesSection } from './components/AboutServicesSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 
 const OBSERVED_IDS = ['inicio', 'claridad', 'conoce-mas', 'contacto'] as const;
 
@@ -91,6 +92,9 @@ export default function App() {
       </main>
 
       <Footer onNavigateSection={handleNavigateToSection} />
+      <FloatingWhatsAppButton
+        onNavigateToContact={() => handleNavigateToContact('Sesión inicial')}
+      />
     </div>
   );
 }

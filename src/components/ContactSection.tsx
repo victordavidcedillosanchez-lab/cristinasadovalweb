@@ -5,7 +5,6 @@ import {
   ExternalLink,
   Linkedin,
   Mail,
-  Calendar,
 } from 'lucide-react';
 import { Reveal } from './Reveal';
 
@@ -217,25 +216,41 @@ export function ContactSection({
                     type="button"
                     onClick={() =>
                       handlePlaceholderLinkClick(
-                        'Calendario de reservas',
-                        'https://cal.com/cristina-sandoval-pendiente'
+                        'WhatsApp',
+                        'https://wa.me/520000000000'
                       )
                     }
                     className="w-full text-left group flex items-center justify-between gap-4 p-4 rounded-2xl bg-[#FFFFFF] border border-[#2D0059]/12 hover:border-[#FF0097] hover:-translate-y-0.5 transition-[transform,border-color] duration-[300ms] cursor-pointer"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <span className="w-10 h-10 rounded-full bg-[#FFF0F8] text-[#FF0097] flex items-center justify-center shrink-0">
-                        <Calendar className="w-4 h-4" aria-hidden="true" />
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="w-4 h-4"
+                          aria-hidden="true"
+                        >
+                          <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                          <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                        </svg>
                       </span>
                       <div className="min-w-0">
                         <p className="text-sm font-semibold text-[#2D0059]">
-                          Calendario de sesiones
+                          Contacto por WhatsApp
                         </p>
                         <p className="text-xs text-[#2D0059]/70 truncate">
-                          [ Marcador de enlace: agenda externa pendiente ]
+                          [ Marcador de enlace: número de WhatsApp pendiente ]
                         </p>
                       </div>
                     </div>
+                    <ExternalLink
+                      className="w-4 h-4 text-[#FF0097] shrink-0 transition-transform duration-[300ms] group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   </button>
                 </div>
 

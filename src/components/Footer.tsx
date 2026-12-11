@@ -67,11 +67,8 @@ export function Footer({ onNavigateSection }: FooterProps) {
           </nav>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#FFFFFF]/70">
+        <div className="pt-6 text-xs text-[#FFFFFF]/70">
           <p>© 2026 Cristina Sandoval. Todos los derechos reservados.</p>
-          <p>
-            Marcadores identificados para enlaces externos y métricas editables.
-          </p>
         </div>
       </div>
     </footer>

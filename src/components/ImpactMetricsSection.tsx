@@ -49,12 +49,6 @@ export function ImpactMetricsSection() {
             </Reveal>
           ))}
         </div>
-
-        <Reveal delay={400}>
-          <p className="mt-8 pt-5 border-t border-[#2D0059]/10 text-xs text-[#2D0059]/70">
-            [ Marcador de datos ] Cifras de impacto referenciales — actualizar con los indicadores verificados de Cristina Sandoval.
-          </p>
-        </Reveal>
       </div>
     </section>
   );

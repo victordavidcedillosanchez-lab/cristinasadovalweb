@@ -1,53 +1,79 @@
+import { useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 
 interface WelcomeHeroProps {
   onExploreClarity: () => void;
 }
 
+const VIDEO_SRC = '/assets/aistudio/mixkit-audience-clapping-6023-hd-ready_faf51fc8.mp4';
+const BACKDROP_IMG_SRC = '/assets/hero-backdrop-poster.svg';
+
 export function WelcomeHero({ onExploreClarity }: WelcomeHeroProps) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState<boolean>(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return;
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = () => setPrefersReducedMotion(mediaQuery.matches);
+    handleChange();
+
+    if (typeof mediaQuery.addEventListener === 'function') {
+      mediaQuery.addEventListener('change', handleChange);
+      return () => mediaQuery.removeEventListener('change', handleChange);
+    }
+    mediaQuery.addListener(handleChange);
+    return () => mediaQuery.removeListener(handleChange);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || prefersReducedMotion) return;
+    video.muted = true;
+    video.play().catch(() => {
+      // Autoplay fallback handled silently by poster/backdrop image
+    });
+  }, [prefersReducedMotion]);
+
   return (
     <section
       id="inicio"
       aria-label="Portada de bienvenida"
       className="relative min-h-[calc(100svh-5rem)] bg-[#FFF0F8] flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 py-12 sm:py-16 overflow-hidden border-b border-[#FF0097]/15"
     >
-      {/* Subtle butterfly-inspired curved lines in background */}
-      <svg
-        viewBox="0 0 1440 800"
-        fill="none"
-        preserveAspectRatio="xMidYMid slice"
+      {!prefersReducedMotion && (
+        <video
+          ref={videoRef}
+          src={VIDEO_SRC}
+          poster={BACKDROP_IMG_SRC}
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover"
+        />
+      )}
+
+      {/* Existing hero background layered semitransparently over video, or opaque when reduced-motion is enabled */}
+      <img
+        src={BACKDROP_IMG_SRC}
+        alt=""
         aria-hidden="true"
-        className="animate-butterfly-drift pointer-events-none absolute inset-0 w-full h-full"
-      >
-        <path
-          d="M-40 180C180 60 360 150 420 310C470 440 310 580 120 510"
-          stroke="#FF0097"
-          strokeOpacity="0.16"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M1480 140C1240 40 1050 150 1010 310C975 450 1150 580 1360 490"
-          stroke="#FF0097"
-          strokeOpacity="0.16"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M140 720C430 620 1010 620 1300 720"
-          stroke="#2D0059"
-          strokeOpacity="0.08"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
-      </svg>
+        className={`pointer-events-none absolute inset-0 w-full h-full object-cover ${
+          prefersReducedMotion ? 'opacity-100' : 'opacity-80'
+        }`}
+      />
 
       {/* Small floating decorative butterfly clear of center copy */}
       <svg
         viewBox="0 0 64 64"
         fill="none"
         aria-hidden="true"
-        className="animate-butterfly-float pointer-events-none hidden sm:block absolute top-10 right-10 lg:top-14 lg:right-20 w-10 h-10 lg:w-12 lg:h-12 opacity-80"
+        className="animate-butterfly-float pointer-events-none hidden sm:block absolute top-10 right-10 lg:top-14 lg:right-20 w-10 h-10 lg:w-12 lg:h-12 opacity-80 z-10"
       >
         <path
           d="M27 33C20 24 16 14 21 10C24 8 27 13 28 21"
@@ -88,7 +114,7 @@ export function WelcomeHero({ onExploreClarity }: WelcomeHeroProps) {
         </h1>
 
         <p
-          className="animate-hero-up mt-5 text-sm sm:text-base md:text-lg leading-relaxed text-[#2D0059]/80 max-w-xl"
+          className="animate-hero-up mt-5 text-sm sm:text-base md:text-lg leading-relaxed text-[#2D0059]/85 max-w-xl"
           style={{ animationDelay: '650ms' }}
         >
           Acompañamiento cercano y estratégico para liderar con serenidad, tomar decisiones claras y construir bienestar duradero.

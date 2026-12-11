@@ -38,18 +38,13 @@ export function TestimonialsSection() {
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-            <div>
-              <p className="text-sm font-semibold tracking-wide text-[#FF0097]">
-                Testimonios
-              </p>
-              <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#2D0059] [text-wrap:balance]">
-                Historias de claridad y avance
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-[#2D0059]/75 max-w-md">
-              [ Marcador de contenido ] Ejemplos de testimonios — sustituir nombres, empresas y citas por reseñas autorizadas de clientes.
+          <div className="mb-12">
+            <p className="text-sm font-semibold tracking-wide text-[#FF0097]">
+              Testimonios
             </p>
+            <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-semibold text-[#2D0059] [text-wrap:balance]">
+              Historias de claridad y avance
+            </h2>
           </div>
         </Reveal>
 
